@@ -17,6 +17,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // 4. Conexión
+console.log("HOST:", process.env.MYSQLHOST, "PUERTO:", process.env.MYSQLPORT);
 let conexion = mysql.createConnection({
   host: process.env.MYSQLHOST || 'localhost',
   port: process.env.MYSQLPORT || 3307,
