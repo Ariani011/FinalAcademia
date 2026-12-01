@@ -17,17 +17,23 @@
     <main class="my-4">
       <div class="container">
         <div class="row g-2">
-          <div class="col-lg-3">
-            <input type="text" name="dni" placeholder="Coloca el DNI" maxlength="8" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="nombres" placeholder="Nombres" required class="form-control">
           </div>
-          <div class="col-lg-3">
-            <input type="text" name="nombres" placeholder="Coloca los nombres" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="apellidos" placeholder="Apellidos" required class="form-control">
           </div>
-          <div class="col-lg-3">
-            <input type="email" name="correo" placeholder="Coloca el correo" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="dni" placeholder="DNI" maxlength="8" required class="form-control">
           </div>
-          <div class="col-lg-3">
-            <input type="tel" name="celular" placeholder="Coloca el celular" maxlength="9" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="codigo" placeholder="Código" maxlength="20" required class="form-control">
+          </div>
+          <div class="col-lg-4">
+            <input type="text" name="carrera" placeholder="Carrera" required class="form-control">
+          </div>
+          <div class="col-lg-4">
+            <input type="number" name="ciclo" placeholder="Ciclo" min="1" max="10" required class="form-control">
           </div>
         </div>
       </div>
@@ -50,20 +56,24 @@
     <table class="table my-5">
       <thead class="table-dark">
         <tr>
-          <td>DNI</td>
+          <td>Código</td>
           <td>Nombres</td>
-          <td>Correo</td>
-          <td>Celular</td>
+          <td>Apellidos</td>
+          <td>DNI</td>
+          <td>Carrera</td>
+          <td>Ciclo</td>
           <td>Acciones</td>
         </tr>
       </thead>
       <tbody>
         <% alumnos.forEach(function (alumno) { %>
           <tr>
-            <td><%= alumno.dni %></td>
+            <td><%= alumno.codigo %></td>
             <td><%= alumno.nombres %></td>
-            <td><%= alumno.correo %></td>
-            <td><%= alumno.celular %></td>
+            <td><%= alumno.apellidos %></td>
+            <td><%= alumno.dni %></td>
+            <td><%= alumno.carrera %></td>
+            <td><%= alumno.ciclo %></td>
             <td>
               <a href="/alumnos/editar/<%= alumno.id %>" class="btn btn-sm btn-warning">Editar</a>
               <form action="/alumnos/eliminar/<%= alumno.id %>" method="post" class="d-inline"
@@ -76,3 +86,7 @@
       </tbody>
     </table>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

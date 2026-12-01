@@ -82,10 +82,10 @@ app.get('/alumnos', function (req, res) {
 
 // CREATE
 app.post('/alumnos/agregar', function (req, res) {
-  const { dni, nombres, correo, celular } = req.body;
+  const { nombres, apellidos, dni, codigo, carrera, ciclo } = req.body;
   conexion.query(
-    'INSERT INTO alumnos (dni, nombres, correo, celular) VALUES (?, ?, ?, ?)',
-    [dni, nombres, correo, celular],
+    'INSERT INTO alumnos (nombres, apellidos, dni, codigo, carrera, ciclo) VALUES (?, ?, ?, ?, ?, ?)',
+    [nombres, apellidos, dni, codigo, carrera, ciclo],
     function (error) {
       if (error) {
         throw error;
@@ -108,12 +108,13 @@ app.get('/alumnos/editar/:id', function (req, res) {
     });
 });
 
+
 // UPDATE: guardar cambios
 app.post('/alumnos/actualizar/:id', function (req, res) {
-  const { dni, nombres, correo, celular } = req.body;
+  const { nombres, apellidos, dni, codigo, carrera, ciclo } = req.body;
   conexion.query(
-    'UPDATE alumnos SET dni = ?, nombres = ?, correo = ?, celular = ? WHERE id = ?',
-    [dni, nombres, correo, celular, req.params.id],
+    'UPDATE alumnos SET nombres = ?, apellidos = ?, dni = ?, codigo = ?, carrera = ?, ciclo = ? WHERE id = ?',
+    [nombres, apellidos, dni, codigo, carrera, ciclo, req.params.id],
     function (error) {
       if (error) {
         throw error;

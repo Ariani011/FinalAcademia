@@ -16,17 +16,23 @@
     <main class="my-4">
       <div class="container">
         <div class="row g-2">
-          <div class="col-lg-3">
-            <input type="text" name="dni" value="<%= alumno.dni %>" maxlength="8" required class="form-control">
-          </div>
-          <div class="col-lg-3">
+          <div class="col-lg-4">
             <input type="text" name="nombres" value="<%= alumno.nombres %>" required class="form-control">
           </div>
-          <div class="col-lg-3">
-            <input type="email" name="correo" value="<%= alumno.correo %>" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="apellidos" value="<%= alumno.apellidos %>" required class="form-control">
           </div>
-          <div class="col-lg-3">
-            <input type="tel" name="celular" value="<%= alumno.celular %>" maxlength="9" required class="form-control">
+          <div class="col-lg-4">
+            <input type="text" name="dni" value="<%= alumno.dni %>" maxlength="8" required class="form-control">
+          </div>
+          <div class="col-lg-4">
+            <input type="text" name="codigo" value="<%= alumno.codigo %>" maxlength="20" required class="form-control">
+          </div>
+          <div class="col-lg-4">
+            <input type="text" name="carrera" value="<%= alumno.carrera %>" required class="form-control">
+          </div>
+          <div class="col-lg-4">
+            <input type="number" name="ciclo" value="<%= alumno.ciclo %>" min="1" max="10" required class="form-control">
           </div>
         </div>
       </div>
