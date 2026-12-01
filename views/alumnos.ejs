@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alumnos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="my-4">
+    <h1 class="text-center">EXPEDIENTE DE LOS ALUMNOS</h1>
+    <h2 class="text-center">REGISTRAR ALUMNO</h2>
+  </header>
+
+  <form action="/alumnos/agregar" method="post">
+    <main class="my-4">
+      <div class="container">
+        <div class="row g-2">
+          <div class="col-lg-3">
+            <input type="text" name="dni" placeholder="Coloca el DNI" maxlength="8" required class="form-control">
+          </div>
+          <div class="col-lg-3">
+            <input type="text" name="nombres" placeholder="Coloca los nombres" required class="form-control">
+          </div>
+          <div class="col-lg-3">
+            <input type="email" name="correo" placeholder="Coloca el correo" required class="form-control">
+          </div>
+          <div class="col-lg-3">
+            <input type="tel" name="celular" placeholder="Coloca el celular" maxlength="9" required class="form-control">
+          </div>
+        </div>
+      </div>
+    </main>
+    <main>
+      <div class="container">
+        <div class="row g-2">
+          <div class="col-lg-6">
+            <button type="submit" class="form-control bg-dark text-white">AGREGAR ALUMNO</button>
+          </div>
+          <div class="col-lg-6">
+            <button type="reset" class="form-control bg-primary text-white">LIMPIAR</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </form>
+
+  <div class="container">
+    <table class="table my-5">
+      <thead class="table-dark">
+        <tr>
+          <td>DNI</td>
+          <td>Nombres</td>
+          <td>Correo</td>
+          <td>Celular</td>
+          <td>Acciones</td>
+        </tr>
+      </thead>
+      <tbody>
+        <% alumnos.forEach(function (alumno) { %>
+          <tr>
+            <td><%= alumno.dni %></td>
+            <td><%= alumno.nombres %></td>
+            <td><%= alumno.correo %></td>
+            <td><%= alumno.celular %></td>
+            <td>
+              <a href="/alumnos/editar/<%= alumno.id %>" class="btn btn-sm btn-warning">Editar</a>
+              <form action="/alumnos/eliminar/<%= alumno.id %>" method="post" class="d-inline"
+                    onsubmit="return confirm('¿Eliminar a este alumno?')">
+                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
