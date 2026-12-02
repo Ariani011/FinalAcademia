@@ -2,21 +2,21 @@ const express = require('express');
 const mysql = require("mysql2");
 const app = express();
 
-// 1. Carpetas públicas (las 3 del profe + galeria de tu academia)
+
 app.use("/css", express.static(__dirname + "/css"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/js", express.static(__dirname + "/js"));
 app.use("/galeria", express.static(__dirname + "/galeria"));
 
-// 2. Motor de plantillas
+
 app.set("view engine", "ejs");
 app.set("views", __dirname + "/views");
 
-// 3. Leer datos de los formularios
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// 4. Conexión
+// la Conexioooon
 let conexion = mysql.createConnection({
   host: process.env.MYSQLHOST || 'localhost',
   port: process.env.MYSQLPORT || 3307,
@@ -25,7 +25,7 @@ let conexion = mysql.createConnection({
   password: process.env.MYSQLPASSWORD || ''
 });
 
-// 5. Páginas HTML
+// los html
 app.get('/', function (req, res) {
   res.sendFile(__dirname + '/index.html');
 });
@@ -45,7 +45,7 @@ app.get('/pagina', function (req, res) {
   res.sendFile(__dirname + '/pagina.html');
 });
 
-// 6. LOGIN
+// LOGIN
 app.post('/login', function (req, res) {
   const { usuario, password } = req.body;
   conexion.query(
@@ -68,8 +68,8 @@ app.post('/login', function (req, res) {
   );
 });
 
-// 7. CRUD alumnos
-// READ
+// CRUD 
+
 app.get('/alumnos', function (req, res) {
   conexion.query('SELECT * FROM alumnos', function (error, resultados) {
     if (error) {
@@ -96,7 +96,7 @@ app.post('/alumnos/agregar', function (req, res) {
   );
 });
 
-// UPDATE: mostrar formulario
+// mostrar formulario
 app.get('/alumnos/editar/:id', function (req, res) {
   conexion.query('SELECT * FROM alumnos WHERE id = ?', [req.params.id],
     function (error, resultados) {
@@ -109,7 +109,7 @@ app.get('/alumnos/editar/:id', function (req, res) {
 });
 
 
-// UPDATE: guardar cambios
+// guardar cambios
 app.post('/alumnos/actualizar/:id', function (req, res) {
   const { nombres, apellidos, dni, codigo, carrera, ciclo } = req.body;
   conexion.query(
