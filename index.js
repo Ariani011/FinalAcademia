@@ -26,7 +26,7 @@ let conexion = mysql.createConnection({
 });
 
 // 5. Páginas HTML
-app.get('/index.html', function (req, res) {
+app.get('/', function (req, res) {
   res.sendFile(__dirname + '/index.html');
 });
 app.get('/nosotros.html', function (req, res) {
